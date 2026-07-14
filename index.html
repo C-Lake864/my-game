@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>썬더버드 나이트런 3D — 슈팅게임</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-wrap">
+    <!-- 상단 HUD: 게임 상태를 색과 문구로 표시 -->
+    <div id="hud">
+      <div class="hud-item">
+        <span class="hud-label">목숨</span>
+        <span id="lives" class="lives">♥♥♥</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">시간</span>
+        <span id="time">0초</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">점수</span>
+        <span id="score">0</span>
+      </div>
+      <div id="status" class="status-ok">출격 준비</div>
+    </div>
+
+    <!-- 보스 체력바 (보스전에만 표시) -->
+    <div id="boss-bar-wrap" class="hidden">
+      <span class="boss-label">⚠ 검은 클래식 카</span>
+      <div id="boss-bar-track"><div id="boss-bar"></div></div>
+    </div>
+
+    <canvas id="game"></canvas>
+
+    <!-- 시작 / 결과 오버레이 -->
+    <div id="overlay">
+      <h1 id="overlay-title">썬더버드 나이트런 3D</h1>
+      <p id="overlay-msg">
+        빨간 썬더버드를 몰고 3D 야경 도시를 질주하자!<br />
+        오른쪽에서 날아오는 표지판·콘·가림막을 쏘아 없애고<br />
+        적의 공격을 피하세요. 총알은 자동 발사!<br /><br />
+        🚗 조작: 화면 드래그 또는 방향키(WASD)<br />
+        ❤ 목숨 3개 · ⏱ 60초 뒤 최종 보스 등장!
+      </p>
+      <button id="restart-btn">게임 시작</button>
+    </div>
+
+    <!-- 로딩 표시 (3D 라이브러리 불러오는 동안) -->
+    <div id="loading">3D 엔진 불러오는 중…</div>
+  </div>
+
+  <p id="hint">모바일: 화면을 드래그해서 이동 · PC: 방향키 또는 WASD</p>
+
+  <!-- Three.js (3D 렌더링) — 실행 시 인터넷 연결 필요 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
